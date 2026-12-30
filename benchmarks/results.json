@@ -1,0 +1,16 @@
+{
+ "repo": "cern-opendata",
+ "mode": "faithful",
+ "host": "local workstation (not Linode-certified)",
+ "summary": {
+  "cold": 35.6,
+  "noop_optimized": 0.83,
+  "edit_optimized": 1.22,
+  "template_optimized": 0.94,
+  "noop_before": 13.0,
+  "edit_before": 13.1,
+  "template_before": 13.2
+ },
+ "details": "Local workstation: cold full 35.6 s (prepare 26.8 s + Nift build 8.8 s, 31,671 pages). After dependency-aware caching: settled no-change 0.78-0.88 s (0 pages), single doc edit 1.22 s (1 page), shared filter template edit 0.94 s (93 pages), down from ~13.0-13.2 s before optimisation; cold prepare still full metadata validation (31.5k records). Public ~835 MB, generated ~502 MB, search index 12.9 MB.",
+ "source": "cern-campaign/evidence"
+}
