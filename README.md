@@ -16,8 +16,8 @@ Not affiliated with, authorised by, sponsored by or endorsed by CERN or the upst
 Pinned data/records JSON (31,494 records) + data/docs authored Markdown/metadata (81 pages) -> deterministic record contexts, 93 facet pages, search, sitemap. Excludes skeleton-generated live-portal records and all scientific file payloads.
 
 - Routes/corpus: 31,494 record pages + 81 doc pages + 93 facet pages + home/records/docs indexes = 31,671 routes; 467,233 file references, 22,695 DOIs, 25,382 licences.
-- Verification: 0 issues across all 31,671 routes; exhaustive checks of 31,494 records (title, DOI, licence, type, experiment, collection, file count, every file URI/checksum = 467,233), 81 docs (titles, 349 headings, 306 code blocks), 93 facet pages, search membership, sitemap; negative controls 14/14 on disposable fixture.
-- Performance (faithful, local workstation, **not Linode-certified**): Local workstation: cold full 35.6 s (prepare 26.8 s + Nift build 8.8 s, 31,671 pages). After dependency-aware caching: settled no-change 0.78-0.88 s (0 pages), single doc edit 1.22 s (1 page), shared filter template edit 0.94 s (93 pages), down from ~13.0-13.2 s before optimisation; cold prepare still full metadata validation (31.5k records). Public ~835 MB, generated ~502 MB, search index 12.9 MB.
+- Verification: Round 2 extended verifier: 0 issues over 31,671 routes, 31,494 records, 467,233 file references, 22,695 DOIs, 25,382 licences, 81 docs (349 headings, 306 code blocks), 93 facets, search/sitemap plus relation/file-size/publisher probes; negative controls 16/16. Batch maintenance: 1 change byte-exact; batches 10-10,000 differ on 2-3/31,671 routes due index ordering/licence facet updates and reverse reference dependencies, documented as limitation.
+- Performance (faithful, Round 2 Linode raw samples; no 95% CI; local Round 1 archive in campaign evidence): Round 2 Linode g6-dedicated-4 (raw samples, no 95% CI): cold 84.82-85.33 s (prepare 62.3 s + Nift build 22.5-23.1 s); settled no-change 0.748-0.897 s (0 rebuilt); doc edit 1.33-1.37 s (1 page); filter template 0.93-0.96 s (93 pages); prepared-input full Nift build 21.94 s at 133 MB RSS. Before optimization on same Linode no-change 1.552-1.758 s. Public 834.95 MB; generated 502.4 MB; search 13.02 MB (gzip 1.01 MB). Batch 1 incremental 1.60 s vs clean 83.72 s exact; batch 10,000 55.43 s vs 80.05 s with 3 differing routes. Round-2 stretch targets missed; skeleton expansion (43,602 title-only entries) excluded for lack of full metadata.
 
 ## Reproduce
 
@@ -33,7 +33,7 @@ Generated contexts and output trees are gitignored. Upstream source is fetched a
 
 ## Known limitations
 
-- Benchmarks were measured on a local Linux workstation, not a dedicated Linode; they are exploratory comparisons, not statistically certified Linode publication results. See campaign `evidence/provenance.json` and `HANDOVER.md`.
+- Round 2 benchmarks were measured on a temporary Linode g6-dedicated-4 as raw samples without 95% CI; Round 1 local measurements are archived. See campaign `evidence/round2/` and `HANDOVER.md`. Expanded ROOT Reference has one known TOC anchor; Open Data batch maintenance differs on 2-3 of 31,671 routes for batches >=10. No generated output is committed.
 - This is an experimental migration of the stated scope, not a claim of complete upstream replacement (see `investigation/KNOWN-DIVERGENCES.md`).
 - No official CERN endorsement or production deployment is implied.
 
